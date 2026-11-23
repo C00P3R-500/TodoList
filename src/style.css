@@ -1,0 +1,85 @@
+body{
+    display: flex;
+    margin: 0;
+}
+
+.nav{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    height: 100vh;
+    width: 200px;
+    background-color: rgb(38, 112, 129);
+}
+
+.profile{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.circle{
+    border-radius: 10px;
+    background-color: rgb(0, 0, 0);
+    height: 20px;
+    width: 20px;
+}
+
+.name{
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.tab{
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+.content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    flex: 1;
+    background-color: rgb(206, 206, 206);
+}
+
+.project{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    height: 50px;
+    width: 1000px;
+    border-radius: 5px;
+    background-color: white;
+}
+
+.project:hover{
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.project-name{
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.project-date{
+    color: rgb(136, 136, 136);
+}
+
+.project-status{
+    height: 20px;
+    width: 20px;
+    background-color: red;
+    border-radius: 5px;
+}
