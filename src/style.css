@@ -55,19 +55,28 @@ body{
 
 .project{
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
     padding: 10px;
-    height: 50px;
+    height: auto;
     width: 1000px;
+    min-height: 30px;
     border-radius: 5px;
     background-color: white;
 }
+
 
 .project:hover{
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    width: 1000px;
+}
 .project-name{
     font-size: 15px;
     font-weight: bold;
@@ -80,6 +89,33 @@ body{
 .project-status{
     height: 20px;
     width: 20px;
-    background-color: red;
+    font-size: 30px;
+}
+
+.tasks {
+    display: none;
+}
+
+.tasks.show {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    color: gray;
+}
+
+.addTaskBtn {
+    height: 20px;
+    width: 100px;
+    color: white;
+    background-color: rgb(38, 112, 129);
+    border: transparent;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+#addDialog {
+    width: 1000px;
+    height: 300px;
     border-radius: 5px;
 }
