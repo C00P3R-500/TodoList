@@ -1,6 +1,8 @@
 import "./style.css";
+import dropDown from "./dropDown.svg";
+import dropUp from "./dropUp.svg";
 
-const project = document.querySelector(".project-status");
+const projectDropdown = document.querySelector(".project-dropdown");
 const tasks = document.querySelector(".tasks");
 
 const projectForm = document.querySelector("#project-form");
@@ -8,8 +10,14 @@ const dialog = document.querySelector("#addDialog");
 const addProjectBtn = document.querySelector("#addProjectBtn");
 const closeProjectBtn = document.querySelector("#closeProjectBtn");
 
-project.addEventListener("click", () => {
+projectDropdown.addEventListener("click", () => {
     tasks.classList.toggle("show");
+
+    if (tasks.classList.contains("show")) {
+        projectDropdown.src = dropDown;
+    } else {
+        projectDropdown.src = dropUp;
+}
 });
 
 addProjectBtn.addEventListener("click", () => {
