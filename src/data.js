@@ -1,6 +1,8 @@
-export const projects = [];
+import { loadProjects } from "./storage.js";
 
-export function newProject (title, dueDate, priority, ) {
+export const projects = loadProjects();
+
+export function newProject(title, dueDate, priority) {
     const project = {
         title: title,
         dueDate: dueDate,
@@ -8,4 +10,15 @@ export function newProject (title, dueDate, priority, ) {
     };
 
     projects.push(project);
+}
+
+export function importantProjects(projects) {
+    let iProjects = []
+
+    for(const project of projects) {
+        if(project.priority === "Urgent" || project.priority === "High"){
+            iProjects.push(project);
+        }
+    }
+    return iProjects;
 }

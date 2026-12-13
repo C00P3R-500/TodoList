@@ -1,12 +1,19 @@
 import down from "./dropDown.svg";
 import up from "./dropUp.svg";
 import deleteIcon from "./blackDelete.svg";
+import { saveProjects } from "./storage.js";
 
 export const content = document.querySelector(".content");
 
 export function showProjects(projects) {
 
     content.innerHTML = "";
+
+    if(projects.length === 0) {
+        const noProjects = document.createElement("em");
+        noProjects.textContent = "No Current Projects Add One!";
+        content.appendChild(noProjects);
+    }
 
     for(const project of projects) {
         const projectDiv = document.createElement("div");
@@ -47,7 +54,7 @@ export function showProjects(projects) {
 
         const projectDate = document.createElement("div");
         projectDate.classList.add("project-date");
-        projectDate.textContent = project.date;
+        projectDate.textContent = project.dueDate;
         containerTwo.appendChild(projectDate);
 
         const numberTasks = document.createElement("div");
@@ -81,5 +88,6 @@ export function showProjects(projects) {
         taskBtn.innerHTML = "ADD TASK";
         taskBtn.classList.add("addTaskBtn");
         tasks.appendChild(taskBtn);
-        }    
+    }
+    saveProjects(projects);    
 }

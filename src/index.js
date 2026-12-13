@@ -1,25 +1,22 @@
 import "./style.css";
-import dropDown from "./dropDown.svg";
-import dropUp from "./dropUp.svg";
 import { content, showProjects } from "./dom.js";
-import { projects, newProject } from "./data.js";
+import { projects, newProject, importantProjects } from "./data.js";
 
-const projectDropdown = document.querySelector(".project-dropdown");
-const tasks = document.querySelector(".tasks");
 
 const projectForm = document.querySelector("#project-form");
 const dialog = document.querySelector("#addDialog");
 const addProjectBtn = document.querySelector("#addProjectBtn");
 const closeProjectBtn = document.querySelector("#closeProjectBtn");
 
-projectDropdown.addEventListener("click", () => {
-    tasks.classList.toggle("show");
+const projectsBtn = document.querySelector("#projectsBtn");
+const importantBtn = document.querySelector("#importantBtn");
 
-    if (tasks.classList.contains("show")) {
-        projectDropdown.src = dropDown;
-    } else {
-        projectDropdown.src = dropUp;
-}
+projectsBtn.addEventListener("click", () => {
+    showProjects(projects);
+});
+
+importantBtn.addEventListener("click", () => {
+    showProjects(importantProjects(projects));
 });
 
 addProjectBtn.addEventListener("click", () => {
@@ -44,4 +41,4 @@ projectForm.addEventListener("submit", (e) => {
     projectForm.reset();
 });
 
-
+showProjects(projects);
