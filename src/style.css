@@ -42,12 +42,6 @@ body{
     font-size: 18px;
 }
 
-
-
-
-
-
-
 .content{
     display: flex;
     flex-direction: column;
@@ -132,6 +126,10 @@ body{
 
 .taskContainer {
     display: flex;
+    width: 800px;
+    border: 2px solid rgb(94, 92, 92);
+    border-radius: 5px;
+    margin-bottom: 5px;
 }
 
 .addTaskBtn {

@@ -7,7 +7,8 @@ export function newProject(title, dueDate, priority) {
         title: title,
         dueDate: dueDate,
         priority: priority,
-        tasks: []
+        tasks: [],
+        isOpen: false
     };
 
     projects.push(project);

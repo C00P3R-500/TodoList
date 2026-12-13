@@ -1,9 +1,10 @@
 import "./style.css";
-import { content, showProjects } from "./dom.js";
-import { projects, newProject, importantProjects } from "./data.js";
+import { content, showProjects, selectedProject, Tdialog } from "./dom.js";
+import { projects, newProject, importantProjects, newTask } from "./data.js";
 
 
 const projectForm = document.querySelector("#project-form");
+const taskForm = document.querySelector("#task-form");
 const dialog = document.querySelector("#addP-Dialog");
 const addProjectBtn = document.querySelector("#addProjectBtn");
 const closeProjectBtn = document.querySelector("#closeProjectBtn");
@@ -39,6 +40,18 @@ projectForm.addEventListener("submit", (e) => {
 
     dialog.close();
     projectForm.reset();
+});
+
+taskForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const title = document.querySelector("#taskTitle").value;
+
+    newTask(title, selectedProject);
+    showProjects(projects);
+
+    Tdialog.close();
+    taskForm.reset();
 });
 
 showProjects(projects);
