@@ -13,7 +13,7 @@ export function newProject(title, dueDate, priority) {
 }
 
 export function importantProjects(projects) {
-    let iProjects = []
+    const iProjects = []
 
     for(const project of projects) {
         if(project.priority === "Urgent" || project.priority === "High"){

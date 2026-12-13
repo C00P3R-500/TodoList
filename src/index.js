@@ -4,7 +4,7 @@ import { projects, newProject, importantProjects } from "./data.js";
 
 
 const projectForm = document.querySelector("#project-form");
-const dialog = document.querySelector("#addDialog");
+const dialog = document.querySelector("#addP-Dialog");
 const addProjectBtn = document.querySelector("#addProjectBtn");
 const closeProjectBtn = document.querySelector("#closeProjectBtn");
 

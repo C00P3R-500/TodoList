@@ -22,19 +22,39 @@
         
     </div>
 
-    <dialog id="addDialog">
-        <form id="project-form" action="" method="post">
-            <input type="text" id="Title" name="Title" placeholder="Title" required>
-            <input type="date" id="dueDate" name="dueDate" placeholder="Due Date" required>
-            <select name="priority" id="Priority" required>
-                <option value="Urgent">Urgent</option>
-                <option value="High">High</option>
-                <option value="Medium">Medium</option>
-                <option value="Low">Low</option>
-            </select>
-        </form>
-        <button id="addProject" type="submit" form="project-form">Add Project</button>
-        <button id="closeProjectBtn">Close</button>
+    <dialog id="addP-Dialog">
+        <div class="dialog-container">
+            <div class="input-container">
+                <form id="project-form" action="" method="post">
+                <input type="text" id="Title" name="Title" placeholder="Title" required>
+                <input type="date" id="dueDate" name="dueDate" placeholder="Due Date" required>
+                <select name="priority" id="Priority" required>
+                    <option value="Urgent">Urgent</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                </form>
+            </div>
+            <div class="btn-container">
+                <button id="addProject" type="submit" form="project-form" class="formBtn">Add Project</button>
+                <button id="closeProjectBtn" class="formBtn">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="addT-Dialog">
+        <div class="dialog-container">
+            <div class="input-container">
+                <form id="task-form" action="" method="post">
+                <input type="text" id="taskTitle" name="Title" placeholder="Task Title" required>
+                </form>
+            </div>
+            <div class="btn-container">
+                <button id="addTask" type="submit" form="project-form" class="formBtn">Add Task</button>
+                <button id="closeTaskBtn" class="formBtn">Close</button>
+            </div>
+        </div>
     </dialog>
 
     

@@ -4,6 +4,9 @@ import deleteIcon from "./blackDelete.svg";
 import { saveProjects } from "./storage.js";
 
 export const content = document.querySelector(".content");
+const Tdialog = document.querySelector("#addT-Dialog");
+const closeTaskBtn = document.querySelector("#closeTaskBtn");
+
 
 export function showProjects(projects) {
 
@@ -87,6 +90,12 @@ export function showProjects(projects) {
         const taskBtn = document.createElement("button");
         taskBtn.innerHTML = "ADD TASK";
         taskBtn.classList.add("addTaskBtn");
+        taskBtn.addEventListener("click", () => {
+            Tdialog.showModal();
+        });
+        closeTaskBtn.addEventListener("click", () => {
+            Tdialog.close();
+        })
         tasks.appendChild(taskBtn);
     }
     saveProjects(projects);    
