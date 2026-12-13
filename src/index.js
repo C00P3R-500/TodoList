@@ -1,6 +1,8 @@
 import "./style.css";
 import dropDown from "./dropDown.svg";
 import dropUp from "./dropUp.svg";
+import { content, showProjects } from "./dom.js";
+import { projects, newProject } from "./data.js";
 
 const projectDropdown = document.querySelector(".project-dropdown");
 const tasks = document.querySelector(".tasks");
@@ -35,6 +37,11 @@ projectForm.addEventListener("submit", (e) => {
     const dueDate = document.querySelector("#dueDate").value;
     const priority = document.querySelector("#Priority").value;
 
+    newProject(title, dueDate, priority);
+    showProjects(projects);
+
     dialog.close();
     projectForm.reset();
 });
+
+

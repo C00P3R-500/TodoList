@@ -54,6 +54,7 @@ body{
     align-items: center;
     padding: 30px;
     flex: 1;
+    gap: 20px;
     background-color: rgb(206, 206, 206);
 }
 
@@ -140,7 +141,11 @@ body{
 }
 
 #addDialog {
-    width: 1000px;
-    height: 300px;
+    width: 500px;
+    height: 200px;
     border-radius: 5px;
+}
+
+#project-form {
+    display: flex;
 }
