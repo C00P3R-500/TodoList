@@ -6,10 +6,19 @@ export function newProject(title, dueDate, priority) {
     const project = {
         title: title,
         dueDate: dueDate,
-        priority: priority
+        priority: priority,
+        tasks: []
     };
 
     projects.push(project);
+}
+
+export function newTask(title, project) {
+    const task = {
+        title: title
+    };
+
+    project.tasks.push(task);
 }
 
 export function importantProjects(projects) {

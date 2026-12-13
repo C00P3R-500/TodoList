@@ -2,11 +2,12 @@ import down from "./dropDown.svg";
 import up from "./dropUp.svg";
 import deleteIcon from "./blackDelete.svg";
 import { saveProjects } from "./storage.js";
+import { newTask } from "./data.js";
 
 export const content = document.querySelector(".content");
 const Tdialog = document.querySelector("#addT-Dialog");
 const closeTaskBtn = document.querySelector("#closeTaskBtn");
-
+const taskForm = document.querySelector("#task-form");
 
 export function showProjects(projects) {
 
@@ -69,9 +70,9 @@ export function showProjects(projects) {
         dropUp.src = up;
         dropUp.classList.add("project-dropdown");
         dropUp.addEventListener("click", () => {
-            tasks.classList.toggle("show");
+            taskDiv.classList.toggle("show");
     
-            if (tasks.classList.contains("show")) {
+            if (taskDiv.classList.contains("show")) {
             dropUp.src = down;
             } else {
             dropUp.src = up;
@@ -79,24 +80,59 @@ export function showProjects(projects) {
             });
         containerTwo.appendChild(dropUp);
 
-        const tasks = document.createElement("div");
-        tasks.classList.add("tasks");
-        projectDiv.appendChild(tasks);
+        const taskDiv = document.createElement("div");
+        taskDiv.classList.add("tasks");
+        projectDiv.appendChild(taskDiv);       
 
-        const noTasks = document.createElement("em");
-        noTasks.innerHTML = "No Current Tasks Add One!";
-        tasks.appendChild(noTasks);
+        if(project.tasks.length === 0){
+            const noTasks = document.createElement("em");
+            noTasks.innerHTML = "No Current Tasks Add One!";
+            taskDiv.appendChild(noTasks);
+        }
 
         const taskBtn = document.createElement("button");
         taskBtn.innerHTML = "ADD TASK";
         taskBtn.classList.add("addTaskBtn");
+
         taskBtn.addEventListener("click", () => {
             Tdialog.showModal();
         });
+
         closeTaskBtn.addEventListener("click", () => {
             Tdialog.close();
-        })
-        tasks.appendChild(taskBtn);
+        });
+
+        taskForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const title = document.querySelector("#taskTitle").value;
+            newTask(title, project);
+
+            Tdialog.close();
+            taskForm.reset();
+            saveProjects(projects);
+        });
+
+    
+        for(const task of project.tasks){
+            const taskContainer = document.createElement("div");
+            taskContainer.classList.add("taskContainer");
+            taskDiv.appendChild(taskContainer); 
+
+            const deleteBtn = document.createElement("img");
+            deleteBtn.src = deleteIcon;
+            deleteBtn.classList.add("delete-project");
+            taskContainer.appendChild(deleteBtn);
+
+            const taskTitle = document.createElement("div");
+            taskTitle.textContent = task.title;
+            taskContainer.appendChild(taskTitle);
+        }
+        
+
+        taskDiv.appendChild(taskBtn);
+
+        console.log(project.tasks);  
     }
-    saveProjects(projects);    
+    saveProjects(projects);  
 }

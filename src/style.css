@@ -130,6 +130,10 @@ body{
     color: gray;
 }
 
+.taskContainer {
+    display: flex;
+}
+
 .addTaskBtn {
     height: 20px;
     width: 100px;
