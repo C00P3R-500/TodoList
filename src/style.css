@@ -192,3 +192,9 @@ body{
 #taskTitle {
     width: 200px;
 }
+
+.checkbox {
+    accent-color: green;    
+    margin-left: auto;
+    margin-right: 10px;
+}

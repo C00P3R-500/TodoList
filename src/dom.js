@@ -23,6 +23,10 @@ function showTasks(project, projects, taskDiv) {
         deleteBtn.addEventListener("click", () => {
             const index = project.tasks.indexOf(task);
             project.tasks.splice(index, 1);
+            project.taskNumber --;
+            if(task.completed === true) {
+                project.taskCompleted --;
+            }
             saveProjects(projects);
             showProjects(projects);
         });
@@ -32,8 +36,29 @@ function showTasks(project, projects, taskDiv) {
         const taskTitle = document.createElement("div");
         taskTitle.textContent = task.title;
         taskContainer.appendChild(taskTitle);
-        }
 
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.classList.add("checkbox");
+
+        checkbox.addEventListener("change", () => {
+            if(checkbox.checked) {
+                project.taskCompleted ++;
+            }
+            else {
+                project.taskCompleted --;
+            }
+
+            console.log(project.taskCompleted);
+            task.completed = checkbox.checked;
+            showProjects(projects);
+            saveProjects(projects);
+        });
+
+        checkbox.checked = task.completed;
+
+        taskContainer.appendChild(checkbox);
+    }
 }
 
 
@@ -94,7 +119,14 @@ export function showProjects(projects) {
 
         const numberTasks = document.createElement("div");
         numberTasks.classList.add("project-text");
-        numberTasks.textContent = "0/0"; 
+
+        if(project.taskNumber >= 1) {
+            numberTasks.textContent = project.taskCompleted + "/" + project.taskNumber;
+        }
+        else {
+            numberTasks.textContent = "0/0";
+        }
+         
         containerTwo.appendChild(numberTasks);
 
         const dropUp = document.createElement("img");

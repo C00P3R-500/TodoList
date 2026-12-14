@@ -8,7 +8,9 @@ export function newProject(title, dueDate, priority) {
         dueDate: dueDate,
         priority: priority,
         tasks: [],
-        isOpen: false
+        isOpen: false,
+        taskNumber: 0,
+        taskCompleted: 0
     };
 
     projects.push(project);
@@ -16,14 +18,18 @@ export function newProject(title, dueDate, priority) {
 
 export function newTask(title, project) {
     const task = {
-        title: title
+        title: title,
+        completed: false
     };
 
+    project.taskNumber ++;
+    console.log(project.taskNumber);
+    console.log(project.taskCompleted);
     project.tasks.push(task);
 }
 
 export function importantProjects(projects) {
-    const iProjects = []
+    const iProjects = [];
 
     for(const project of projects) {
         if(project.priority === "Urgent" || project.priority === "High"){
@@ -31,4 +37,15 @@ export function importantProjects(projects) {
         }
     }
     return iProjects;
+}
+
+export function completedProjects(projects) {
+    const cProjects = [];
+
+    for(const project of projects){
+        if(project.taskNumber > 0 && project.taskNumber === project.taskCompleted) {
+            cProjects.push(project);
+        } 
+    }
+    return cProjects;
 }

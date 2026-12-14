@@ -1,6 +1,6 @@
 import "./style.css";
 import { content, showProjects, selectedProject, Tdialog } from "./dom.js";
-import { projects, newProject, importantProjects, newTask } from "./data.js";
+import { projects, newProject, importantProjects, newTask, completedProjects } from "./data.js";
 
 
 const projectForm = document.querySelector("#project-form");
@@ -11,6 +11,7 @@ const closeProjectBtn = document.querySelector("#closeProjectBtn");
 
 const projectsBtn = document.querySelector("#projectsBtn");
 const importantBtn = document.querySelector("#importantBtn");
+const completedBtn = document.querySelector("#completedBtn")
 
 projectsBtn.addEventListener("click", () => {
     showProjects(projects);
@@ -18,6 +19,10 @@ projectsBtn.addEventListener("click", () => {
 
 importantBtn.addEventListener("click", () => {
     showProjects(importantProjects(projects));
+});
+
+completedBtn.addEventListener("click", () => {
+    showProjects(completedProjects(projects));
 });
 
 addProjectBtn.addEventListener("click", () => {
