@@ -78,6 +78,9 @@ export function showProjects(projects) {
         
         const projectDiv = document.createElement("div");
         projectDiv.classList.add("project");
+        if(project.taskNumber > 0 && project.taskNumber === project.taskCompleted) {
+            projectDiv.style.backgroundColor = "lightGreen";
+        }
         content.appendChild(projectDiv);
 
         const infoDiv = document.createElement("div");
